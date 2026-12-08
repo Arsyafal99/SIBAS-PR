@@ -93,15 +93,20 @@ export default function OperatorPage() {
   const [menu, setMenu] = useState<"ringkasan" | "input" | "rekap" | "grafik">("ringkasan");
   const [tanggal, setTanggal] = useState("");
   const [material, setMaterial] = useState<Material[]>([{ namaMaterial: "", berat: "" }]);
-  const [bulan, setBulan] = useState(String(new Date().getMonth() + 1).padStart(2, "0"));
-  const [tahun, setTahun] = useState(String(new Date().getFullYear()));
+  const [bulan, setBulan] = useState("");
+  const [tahun, setTahun] = useState("");
   const [loading, setLoading] = useState(false);
   const [pesan, setPesan] = useState("");
   const [ok, setOk] = useState(false);
 
   useEffect(() => {
     const d = new Date();
-    setTanggal(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
+    const bulanSekarang = String(d.getMonth() + 1).padStart(2, "0");
+    const tahunSekarang = String(d.getFullYear());
+
+    setTanggal(`${tahunSekarang}-${bulanSekarang}-${String(d.getDate()).padStart(2, "0")}`);
+    setBulan(bulanSekarang);
+    setTahun(tahunSekarang);
   }, []);
 
   async function api(body: Record<string, unknown>) {
@@ -196,7 +201,7 @@ export default function OperatorPage() {
   }));
   const max = Math.max(...kategori.map((k) => k.total), 1);
   const tahunTersedia = Array.from(new Set([
-    String(new Date().getFullYear()),
+    ...(tahun ? [tahun] : []),
     ...data.map((d) => normalisasiTanggal(d.tanggal).slice(0, 4)),
   ])).filter((y) => /^\d{4}$/.test(y)).sort().reverse();
 

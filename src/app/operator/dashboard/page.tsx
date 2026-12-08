@@ -84,10 +84,16 @@ export default function OperatorDashboardPage() {
   const [tab, setTab] = useState<"ringkasan" | "rekap" | "grafik">("ringkasan");
   const [filterLapak, setFilterLapak] = useState("semua");
   // Default selalu bulan dan tahun saat dashboard dibuka.
-  const [bulan, setBulan] = useState(String(new Date().getMonth() + 1).padStart(2, "0"));
-  const [tahun, setTahun] = useState(String(new Date().getFullYear()));
+  const [bulan, setBulan] = useState("");
+  const [tahun, setTahun] = useState("");
+  const [tahunSekarang, setTahunSekarang] = useState("");
 
   useEffect(() => {
+    const sekarang = new Date();
+    setBulan(String(sekarang.getMonth() + 1).padStart(2, "0"));
+    setTahun(String(sekarang.getFullYear()));
+    setTahunSekarang(String(sekarang.getFullYear()));
+
     const savedToken = sessionStorage.getItem("sibasp_operator_token");
     if (!savedToken) {
       router.replace("/operator");
@@ -171,7 +177,7 @@ export default function OperatorDashboardPage() {
   }));
   const maxKategori = Math.max(...totalKategori.map((item) => item.berat), 1);
   const tahunTersedia = Array.from(new Set([
-    String(new Date().getFullYear()),
+    tahunSekarang,
     ...data.map((row) => kunciTanggal(row.tanggal).slice(0, 4)),
   ])).filter((y) => /^\d{4}$/.test(y)).sort().reverse();
 
