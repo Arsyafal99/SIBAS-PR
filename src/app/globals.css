@@ -1,0 +1,504 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   1. IDENTITAS VISUAL SIBAS PR
+========================================= */
+
+:root {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --foreground: #193b2c;
+
+  --primary: #176b4b;
+  --primary-dark: #105239;
+  --primary-light: #eaf5ee;
+
+  --secondary: #f5f8f5;
+  --surface: #ffffff;
+  --border: #e3ebe5;
+
+  --muted: #52675b;
+  --muted-light: #718078;
+
+  --focus-ring: #278451;
+  --selection: #cce9d7;
+}
+
+/* =========================================
+   2. TEMA TAILWIND
+========================================= */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+}
+
+/* =========================================
+   3. RESET DASAR
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+
+  background: var(--background);
+  color: var(--foreground);
+
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================
+   4. ELEMEN DASAR
+========================================= */
+
+main,
+header,
+footer,
+section,
+article,
+nav,
+div {
+  min-width: 0;
+}
+
+main > section {
+  width: 100%;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+.leaflet-container,
+iframe {
+  width: 100%;
+}
+
+/* =========================================
+   5. ELEMEN INTERAKTIF
+========================================= */
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+  font: inherit;
+}
+
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================
+   6. FORMULIR
+========================================= */
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* =========================================
+   7. TIPOGRAFI
+========================================= */
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--primary-dark);
+}
+
+/* =========================================
+   8. AKSESIBILITAS
+========================================= */
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* =========================================
+   9. AREA SCROLL HORIZONTAL
+========================================= */
+
+.horizontal-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================
+   10. BACKGROUND LOGIN ADMIN
+========================================= */
+
+.admin-login-bg {
+  background-color: #eff9f2;
+  background-image: url("/images/bg-sibas.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+/* =========================================
+   11. MODAL ADMIN
+========================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding: 16px;
+  background: rgb(0 0 0 / 45%);
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-panel {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+
+  margin: auto;
+  overflow: hidden;
+
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 18%);
+}
+
+.modal-body {
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding: 20px;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-actions {
+  position: sticky;
+  bottom: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.modal-actions button {
+  min-height: 44px;
+}
+
+/* =========================================
+   12. TABEL RESPONSIF
+========================================= */
+
+.table-responsive {
+  width: 100%;
+  max-width: 100%;
+
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+/* =========================================
+   13. GRID FORM ADMIN
+========================================= */
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-form-grid > * {
+  min-width: 0;
+}
+
+/* =========================================
+   14. LAPTOP DAN DESKTOP
+========================================= */
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  .admin-login-bg {
+    background-position: center center;
+    background-size: cover;
+  }
+}
+
+/* =========================================
+   15. TABLET
+========================================= */
+
+@media (min-width: 481px) and (max-width: 1023px) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  .leaflet-container {
+    min-height: 17rem;
+  }
+
+  .admin-login-bg {
+    background-position: center center;
+    background-size: cover;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   16. HP
+========================================= */
+
+@media (max-width: 480px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  [id],
+  main > section {
+    scroll-margin-top: 4.5rem;
+  }
+
+  .leaflet-container {
+    min-height: 14rem;
+  }
+
+  .admin-login-bg {
+    background-position: center center;
+    background-size: auto 100%;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modal-overlay {
+    padding: 8px;
+  }
+
+  .modal-panel {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 14px;
+  }
+
+  .modal-body {
+    padding: 14px;
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 14px;
+  }
+
+  .modal-actions button {
+    width: 100%;
+    min-height: 46px;
+  }
+}
+
+/* =========================================
+   17. HP KECIL
+========================================= */
+
+@media (max-width: 360px) {
+  body {
+    font-size: 13px;
+  }
+
+  .leaflet-container {
+    min-height: 13rem;
+  }
+
+  .modal-body {
+    padding: 12px;
+  }
+
+  .modal-actions {
+    padding: 10px 12px;
+  }
+}
+
+/* =========================================
+   18. RESPONSIVE KONTEN HOMEPAGE
+========================================= */
+
+@media (max-width: 768px) {
+  main,
+  main > section,
+  main article,
+  main [class*="grid"] {
+    min-width: 0;
+  }
+
+  .leaflet-container {
+    width: 100%;
+    min-height: 15rem;
+  }
+}
+
+/* =========================================
+   19. PENGATURAN ANIMASI
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   20. KONTRAS TINGGI
+========================================= */
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+.admin-login-bg {
+  background-color: #eff9f2;
+  background-image: url("/images/bg-sibas.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+@media (max-width: 480px) {
+  .admin-login-bg {
+    background-position: center center;
+    background-size: contain;
+  }
+}
