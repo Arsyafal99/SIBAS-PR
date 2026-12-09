@@ -68,7 +68,8 @@ async function panggilAppsScript(action: string) {
   return result;
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  request.headers.get("host");
   await connection();
 
   try {
