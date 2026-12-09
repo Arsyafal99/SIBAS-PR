@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+
+import { NextResponse, connection } from "next/server";
 
 const GOOGLE_SCRIPT_URL = process.env.GOOGLE_SCRIPT_URL;
 
@@ -68,6 +69,8 @@ async function panggilAppsScript(action: string) {
 }
 
 export async function GET() {
+  await connection();
+
   try {
     if (!GOOGLE_SCRIPT_URL) {
       return NextResponse.json(
