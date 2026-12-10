@@ -9,7 +9,7 @@ const geist = Geist({
   display: "swap",
 });
 
-const siteUrl = "https://bank-sampah-pinang-ranti.vercel.app";
+const siteUrl = "https://sibas-pr.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

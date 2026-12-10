@@ -354,8 +354,8 @@ h6 {
   }
 
   .admin-login-bg {
-    background-position: center center;
-    background-size: cover;
+    background-position: center bottom;
+    background-size: 100% auto;
   }
 
   .admin-form-grid {
@@ -386,8 +386,8 @@ h6 {
   }
 
   .admin-login-bg {
-    background-position: center center;
-    background-size: auto 100%;
+    background-position: center bottom;
+    background-size: 100% auto;
   }
 
   .admin-form-grid {
@@ -486,19 +486,5 @@ h6 {
 @media (forced-colors: active) {
   :focus-visible {
     outline: 2px solid Highlight;
-  }
-}
-.admin-login-bg {
-  background-color: #eff9f2;
-  background-image: url("/images/bg-sibas.png");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-}
-
-@media (max-width: 480px) {
-  .admin-login-bg {
-    background-position: center center;
-    background-size: contain;
   }
 }
