@@ -24,6 +24,10 @@ export const metadata: Metadata = {
 
   applicationName: "SIBAS PR",
 
+  verification: {
+    google: "MJPmLqjxvyyHl94Yu-T8c796doI_lwtdyhHuTGxxHEQ",
+  },
+
   keywords: [
     "SIBAS PR",
     "Sistem Informasi Bank Sampah Pinang Ranti",
